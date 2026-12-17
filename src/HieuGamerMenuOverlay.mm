@@ -1,6 +1,6 @@
 #import "HieuGamerMenuOverlay.h"
 #include "MenuConfig.h"
-#include "MemoryBridge.h"
+#include "DSClient.h"
 
 @interface HGOverlayMenuVC : UIViewController
 @property (nonatomic, strong) UISegmentedControl *tabBar;
@@ -221,9 +221,9 @@
         info.textColor = [UIColor colorWithWhite:0.78 alpha:1.0];
         info.text = [NSString stringWithFormat:
             @"Tác giả: Hiếu Gamer\n"
-            @"Trạng thái bộ nhớ ngoài: %@\n"
+            @"Trạng thái DS: %@\n"
             @"Offset Free Fire: %@",
-            HieuGamer::ExternalMemoryBridge::Shared().statusText(),
+            HieuGamer::DSClient::Shared().statusText(),
             HieuGamer::SharedOffsets().hasCoreOffsets() ? @"Đã nạp" : @"Chưa gán (std::nullopt)"];
         [self.contentStack addArrangedSubview:info];
     }

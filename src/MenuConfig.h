@@ -1,15 +1,14 @@
 #pragma once
 #include <cstdint>
 #include <optional>
+#include <string>
 
 namespace HieuGamer {
 
 // ============================================================================
 // 1. FREE FIRE EXTERNAL OFFSETS (GATED / UNSET)
 // ============================================================================
-// Toàn bộ offset game Free Fire để std::nullopt vì 113 slot trong FF_DS
-// đang bị mã hóa tĩnh trên đĩa. Khi bạn dump được RVA thật từ UnityFramework
-// (Il2CppDumper) hoặc từ RAM của FF_DS (OffsetDumper.dylib), điền vào đây.
+// Điền RVA thật của UnityFramework sau khi dump bằng Il2CppDumper hoặc OffsetDumper.dylib.
 struct FreeFireOffsets {
     static constexpr const char* kTargetBundleId   = "com.dts.freefireth";
     static constexpr const char* kTargetModuleName = "UnityFramework";
@@ -29,7 +28,17 @@ struct FreeFireOffsets {
 };
 
 // ============================================================================
-// 2. TRẠNG THÁI MENU (Tương đương UdpDataManager trong FF_DS)
+// 2. CẤU HÌNH KẾT NỐI DS (DEBUGSERVER / LOOPBACK TUNNEL)
+// ============================================================================
+struct DSConnectionConfig {
+    std::string host = "127.0.0.1";
+    uint16_t    port = 12345;
+    int32_t     targetPid = 0;
+    std::string pairingFilePath;
+};
+
+// ============================================================================
+// 3. TRẠNG THÁI MENU (Hiếu Gamer)
 // ============================================================================
 struct MenuState {
     // Aimbot
@@ -40,9 +49,6 @@ struct MenuState {
     bool  aimVisibleCheck   = true;
     bool  ignoreKnocked     = true;
     bool  ignoreBots        = false;
-    int   aimTargetMode     = 0;     // 0: Đầu, 1: Cổ, 2: Ngực
-    int   aimActivationMode = 0;     // 0: Khi Bắn, 1: Khi Ngắm, 2: Bắn + Ngắm
-    int   aimRangeMode      = 0;     // 0: 180°, 1: 360°
     float aimbotFov         = 90.0f;
     float aimbotDistance    = 150.0f;
     float bulletTrackHsRate = 80.0f;
@@ -60,12 +66,11 @@ struct MenuState {
     bool  directionArrow    = false;
     bool  playerBotCount    = true;
 
-    // Hỗ trợ chiến đấu & Hệ thống
+    // Chiến đấu & Hệ thống
     bool  fastWeaponSwap    = false;
     bool  infiniteGlooWall  = false;
     bool  streamerMode      = false;
-    int   vmMode            = 0;     // 0: Auto, 1: Mach VM, 2: Kernel R/W
-    bool  hudActive         = false;
+    bool  pipHudActive      = false;
 };
 
 inline MenuState& SharedMenuState() {
@@ -76,6 +81,11 @@ inline MenuState& SharedMenuState() {
 inline FreeFireOffsets& SharedOffsets() {
     static FreeFireOffsets o;
     return o;
+}
+
+inline DSConnectionConfig& SharedDSConfig() {
+    static DSConnectionConfig c;
+    return c;
 }
 
 } // namespace HieuGamer
