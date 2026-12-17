@@ -1,1 +1,26 @@
+name: Build HieuGamerFF.ipa
 
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build arm64 IPA
+        run: make
+
+      - name: Verify IPA & Binary
+        run: |
+          ls -lh HieuGamerFF.ipa
+          file build/Payload/HieuGamerFF.app/HieuGamerFF
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HieuGamerFF-arm64-ipa
+          path: HieuGamerFF.ipa
