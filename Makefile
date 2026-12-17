@@ -13,7 +13,7 @@ SRCS := src/main.mm \
         src/MemoryBridge.mm
 
 CXXFLAGS := -arch arm64 -isysroot $(SDK) -miphoneos-version-min=14.0 \
-            -std=c++20 -fobjc-arc -O2 -Wall -Wextra -Isrc
+            -std=gnu++20 -fobjc-arc -O2 -Wall -Wextra -Isrc
 
 LDFLAGS := -framework UIKit -framework Foundation
 
