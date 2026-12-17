@@ -1,4 +1,4 @@
-name: Build HieuGamerFF.ipa
+name: Build HieuGamerFF DS IPA
 
 on:
   push:
@@ -22,5 +22,5 @@ jobs:
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HieuGamerFF-arm64-ipa
+          name: HieuGamerFF-DS-arm64-ipa
           path: HieuGamerFF.ipa
