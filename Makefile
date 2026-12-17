@@ -10,12 +10,15 @@ SRCS := src/main.mm \
         src/RootViewController.mm \
         src/KeyGateManager.mm \
         src/HieuGamerMenuOverlay.mm \
-        src/MemoryBridge.mm
+        src/DSClient.mm \
+        src/PiPHUDManager.mm
 
-CXXFLAGS := -arch arm64 -isysroot $(SDK) -miphoneos-version-min=14.0 \
+CXXFLAGS := -arch arm64 -isysroot $(SDK) -miphoneos-version-min=15.0 \
             -std=gnu++20 -fobjc-arc -O2 -Wall -Wextra -Isrc
 
-LDFLAGS := -framework UIKit -framework Foundation
+LDFLAGS := -framework UIKit -framework Foundation -framework AVKit \
+           -framework AVFoundation -framework CoreMedia -framework CoreVideo \
+           -framework CoreGraphics -framework QuartzCore
 
 all: $(IPA_OUT)
 
